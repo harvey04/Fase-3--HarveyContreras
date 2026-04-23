@@ -122,7 +122,7 @@ def abrir_app():
     app = tk.Tk()
     app.title("Caja Compensándote – Control de Afiliados")
 
-    # Variables
+
     tipo_estructura = tk.StringVar()
     tipo_id = tk.StringVar()
     numero_id = tk.StringVar()
@@ -132,7 +132,6 @@ def abrir_app():
     modalidad = tk.StringVar()
     tarifa = tk.StringVar()
 
-    # Campos
     ttk.Combobox(app, textvariable=tipo_estructura, values=["Pila", "Cola", "Lista"]).pack()
     ttk.Label(app, text="Tipo de documento").pack()
     ttk.Combobox(app, textvariable=tipo_id, values=["CC", "CE", "NUIP", "PAS"]).pack()
@@ -158,14 +157,14 @@ def abrir_app():
 
     tk.Entry(app, textvariable=tarifa, state="readonly").pack()
 
-    # Tabla
+
     tree = ttk.Treeview(app, columns=("ID", "Nombre", "Tarifa"), show="headings")
     tree.heading("ID", text="ID")
     tree.heading("Nombre", text="Nombre")
     tree.heading("Tarifa", text="Tarifa")
     tree.pack()
 
-    # Funciones
+
     def calcular():
         try:
             a = Afiliado(tipo_id.get(), int(numero_id.get()), nombre.get(),
@@ -198,7 +197,6 @@ def abrir_app():
         r = estructura.reporte(tipo_estructura.get())
         messagebox.showinfo("Reporte", str(r))
 
-    # Botones
     tk.Button(app, text="Calcular Tarifa", command=calcular).pack()
     tk.Button(app, text="Registrar", command=registrar).pack()
     tk.Button(app, text="Eliminar", command=eliminar).pack()
